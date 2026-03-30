@@ -1,0 +1,506 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: $spacing-md;
+
+  @include mobile {
+    flex-direction: column;
+  }
+}
+
+.pageTitle {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.description {
+  margin: $spacing-xs 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+}
+
+.rangeSelect {
+  min-width: 150px;
+}
+
+.lifecycleSelect {
+  min-width: 150px;
+}
+
+.errorBox {
+  padding: $spacing-md;
+  background-color: rgba($error-color, 0.08);
+  border: 1px solid rgba($error-color, 0.35);
+  border-radius: $radius-md;
+  color: var(--danger-color);
+  font-size: 13px;
+}
+
+.warningBox {
+  margin-top: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  background-color: rgba($warning-color, 0.08);
+  border: 1px solid rgba($warning-color, 0.35);
+  border-radius: $radius-md;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.reminderBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.reminderText {
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.reminderActions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.hint {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: $spacing-sm;
+}
+
+.statCard {
+  padding: $spacing-md;
+}
+
+.statLabel {
+  color: var(--text-secondary);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.statValue {
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.syncMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm $spacing-lg;
+}
+
+.metaItem {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.metaLoading {
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+.emptyState {
+  padding: $spacing-xl;
+  color: var(--text-secondary);
+  text-align: center;
+  border: 1px dashed var(--border-color);
+  border-radius: $radius-md;
+}
+
+.toolsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.searchInput {
+  min-width: 260px;
+  flex: 1;
+}
+
+.toolsRowActions {
+  margin-top: $spacing-sm;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+}
+
+.toolsMeta {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.toolsButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 2520px;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: $spacing-sm;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  th {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  td {
+    font-size: 13px;
+    color: var(--text-primary);
+  }
+}
+
+.cellInput {
+  min-width: 150px;
+}
+
+.apiKeyInputGroup {
+  min-width: 240px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.numberInput {
+  min-width: 96px;
+}
+
+.datetimeInput {
+  min-width: 180px;
+}
+
+.metricSelect {
+  min-width: 122px;
+}
+
+.modelCell {
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modelTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.modelTag,
+.modelTagMuted {
+  display: inline-flex;
+  align-items: center;
+  max-width: 220px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modelTag {
+  color: var(--primary-color);
+  background: rgba($primary-color, 0.12);
+}
+
+.modelTagMuted {
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+}
+
+.modelActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modelPickerBody {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.modelPickerMeta {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.modelPickerSearch {
+  width: 100%;
+}
+
+.modelPickerList {
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  border-radius: $radius-md;
+}
+
+.modelPickerRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.modelPickerText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  strong,
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  span {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+}
+
+.rowCheckbox {
+  width: 16px;
+  height: 16px;
+}
+
+.rowSelected {
+  background-color: rgba($primary-color, 0.08);
+}
+
+.numeric {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.datetime {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.statusActive {
+  color: var(--success-color, #15803d);
+  background-color: rgba(34, 197, 94, 0.15);
+}
+
+.statusExpiring {
+  color: var(--warning-color, #b45309);
+  background-color: rgba(245, 158, 11, 0.18);
+}
+
+.statusExpired {
+  color: var(--danger-color, #b91c1c);
+  background-color: rgba(239, 68, 68, 0.16);
+}
+
+.statusDisabled {
+  color: var(--text-secondary);
+  background-color: var(--bg-tertiary);
+}
+
+.limitEditor {
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.limitLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.limitLabel {
+  width: 28px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.limitInput {
+  min-width: 90px;
+}
+
+.limitRemainingCell {
+  min-width: 140px;
+
+  .limitLine {
+    justify-content: space-between;
+  }
+
+  strong {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.usageCell {
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.usageValues {
+  display: flex;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  font-size: 12px;
+}
+
+.usageMain {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.usageSub {
+  color: var(--text-secondary);
+}
+
+.progressTrack {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+.progressSafe {
+  background-color: var(--success-color, #22c55e);
+}
+
+.progressWarn {
+  background-color: var(--warning-color, #f59e0b);
+}
+
+.progressDanger {
+  background-color: var(--danger-color, #ef4444);
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 42px;
+  height: 24px;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  span {
+    position: relative;
+    width: 42px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--border-color);
+    transition: background-color 0.2s ease;
+  }
+
+  span::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    border-radius: 999px;
+    background: #fff;
+    transition: transform 0.2s ease;
+  }
+
+  input:checked + span {
+    background: var(--primary-color);
+  }
+
+  input:checked + span::after {
+    transform: translateX(18px);
+  }
+}

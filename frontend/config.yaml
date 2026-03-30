@@ -1,0 +1,129 @@
+# 通用 CLI Proxy API 配置模板
+# 用法：复制到后端服务的 /config.yaml，并按需替换 CHANGE_ME_* 字段
+
+host: 0.0.0.0
+port: 8317
+remote-management:
+# 允许非 localhost 访问管理界面
+  allow-remote: true
+# 登录管理面板使用的管理密钥（不是 api-keys）
+  secret-key: "$2a$10$OUdlGQzO8Hg5/CIlANMUXeW0.wY0aCtkxybSmkG4qPnjmEjHKiS3u"
+  disable-control-panel: false
+# 如不需要可删除该行
+  panel-github-repository: jun9100/Cli-Proxy-API-Management-Center
+# 认证文件目录（按你的后端容器/主机路径调整）
+auth-dir: /app/auth
+# 客户端调用代理时使用的鉴权 key（可添加多个）
+api-keys:
+  - CHANGE_ME_CLIENT_API_KEY_1
+  - sk-7GvchiRAoXuLmJaFo
+  - sk-LoorbBB21EQJcMuiW
+  - sk-qBAd0qtnxez5Rb7PJ
+debug: false
+commercial-mode: false
+proxy-url: ""
+request-retry: 2
+max-retry-interval: 30
+force-model-prefix: false
+ws-auth: true
+usage-statistics-enabled: true
+request-log: false
+logging-to-file: true
+logs-max-total-size-mb: 512
+quota-exceeded:
+  switch-project: true
+  switch-preview-model: true
+routing:
+# round-robin | fill-first
+  strategy: round-robin
+streaming:
+  keepalive-seconds: 20
+  bootstrap-retries: 2
+nonstream-keepalive-interval: 0
+# ===== 常见 AI 提供商（按需填写）=====
+gemini-api-key: []
+codex-api-key: []
+claude-api-key: []
+vertex-api-key: []
+openai-compatibility:
+  - name: openai-default
+    base-url: https://sg.fansoar.com:8317/v1
+    models:
+      - name: gpt-4.1-mini
+      - name: coder-model
+        alias: ""
+      - name: gpt-5.3-codex
+        alias: ""
+      - name: grok-4-heavy
+        alias: ""
+      - name: grok-4.1-thinking
+        alias: ""
+      - name: vision-model
+        alias: ""
+      - name: gpt-5-codex
+        alias: ""
+      - name: gpt-5.1-codex
+        alias: ""
+      - name: gpt-5.1-codex-max
+        alias: ""
+      - name: grok-3-thinking
+        alias: ""
+      - name: gpt-5
+        alias: ""
+      - name: grok-3
+        alias: ""
+      - name: grok-4
+        alias: ""
+      - name: grok-4.1-mini
+        alias: ""
+      - name: grok-4.1-fast
+        alias: ""
+      - name: grok-imagine-1.0
+        alias: ""
+      - name: grok-imagine-1.0-video
+        alias: ""
+      - name: gpt-5.1
+        alias: ""
+      - name: grok-3-mini
+        alias: ""
+      - name: grok-4.1-expert
+        alias: ""
+      - name: gpt-5.2
+        alias: ""
+      - name: grok-imagine-1.0-fast
+        alias: ""
+      - name: gpt-5-codex-mini
+        alias: ""
+      - name: gpt-5.1-codex-mini
+        alias: ""
+      - name: grok-4-thinking
+        alias: ""
+      - name: qwen3-coder-plus
+        alias: ""
+      - name: qwen3-coder-flash
+        alias: ""
+      - name: gpt-5.2-codex
+        alias: ""
+      - name: gpt-5.4
+        alias: ""
+      - name: grok-4.20-beta
+        alias: ""
+      - name: grok-imagine-1.0-edit
+        alias: ""
+    api-key-entries:
+      - api-key: sk-sOVFprve3xZCfnPf8
+# ===== API 用户统一管理（你本次新增页面对应）=====
+# 保存后页面会维护该段，并自动把 enabled=true 的用户同步到 api-keys
+api-user-management:
+  version: 1
+  updated-at: ""
+  users:
+    - id: demo-user-1
+      name: demo-user-1
+      api-key: CHANGE_ME_CLIENT_API_KEY_1
+      enabled: true
+      quota-metric: requests
+      quota-limit: 100000
+      notes: ""
+      created-at: ""
+      updated-at: ""

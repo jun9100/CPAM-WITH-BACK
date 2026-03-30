@@ -1,0 +1,42 @@
+name: cpa-new
+services:
+  cli-proxy-api:
+    image: ${CLI_PROXY_IMAGE:-eceasy/cli-proxy-api:latest}
+    container_name: cpa-new-backend
+    pull_policy: always
+    expose:
+      - "8317"
+    volumes:
+      - ./config.yaml:/CLIProxyAPI/config.yaml
+      - ./auths:/root/.cli-proxy-api
+      - ./logs:/CLIProxyAPI/logs
+    restart: unless-stopped
+
+  cpamc-web:
+    build:
+      # Repo snapshot build path; live host uses context "." in /home/gcp/cpa-new
+      context: ../../..
+      dockerfile: Dockerfile
+    image: cpa-new-cpamc-web:latest
+    container_name: cpa-new
+    depends_on:
+      cli-proxy-api:
+        condition: service_started
+    environment:
+      BACKEND_BASE_URL: ${BACKEND_BASE_URL:-http://cli-proxy-api:8317}
+      API_USER_CONFIG_PATH: ${API_USER_CONFIG_PATH:-/app/backend-config.yaml}
+      API_USER_POLICY_CACHE_MS: ${API_USER_POLICY_CACHE_MS:-3000}
+      API_USER_MANAGEMENT_KEY: ${API_USER_MANAGEMENT_KEY:-}
+      API_USER_USAGE_CACHE_MS: ${API_USER_USAGE_CACHE_MS:-10000}
+      API_USER_USAGE_STORE_PATH: ${API_USER_USAGE_STORE_PATH:-/app/runtime/api-user-usage.json}
+      DATABASE_URL: ${DATABASE_URL:-}
+      API_USER_DB_ENABLED: ${API_USER_DB_ENABLED:-true}
+      API_USER_DB_POLICY_SYNC: ${API_USER_DB_POLICY_SYNC:-true}
+      API_USER_USAGE_SOURCES: ${API_USER_USAGE_SOURCES:-db,backend,runtime}
+      API_USER_DB_CONNECT_TIMEOUT_MS: ${API_USER_DB_CONNECT_TIMEOUT_MS:-5000}
+    volumes:
+      - ./config.yaml:/app/backend-config.yaml
+      - ./runtime:/app/runtime
+    ports:
+      - "28084:80"
+    restart: unless-stopped

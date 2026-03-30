@@ -1,0 +1,17 @@
+{
+  "folders": [
+    {
+      "name": "api-new-backend",
+      "path": "backend"
+    },
+    {
+      "name": "api-new-frontend",
+      "path": "frontend"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.DS_Store": true
+    }
+  }
+}

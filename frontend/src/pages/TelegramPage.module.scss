@@ -1,0 +1,153 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: $spacing-md;
+
+  @include mobile {
+    flex-direction: column;
+  }
+}
+
+.pageTitle {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.description {
+  margin: $spacing-xs 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.errorBox {
+  padding: $spacing-md;
+  border: 1px solid rgba($error-color, 0.35);
+  border-radius: $radius-md;
+  background: rgba($error-color, 0.08);
+  color: var(--danger-color);
+  font-size: 13px;
+}
+
+.hint {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.formGrid {
+  display: grid;
+  gap: $spacing-md;
+}
+
+.formRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  font-size: 13px;
+  color: var(--text-primary);
+
+  input {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.textarea {
+  min-height: 88px;
+  border: 1px solid var(--border-color);
+  border-radius: $radius-md;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: 10px;
+  resize: vertical;
+}
+
+.templatesActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: $spacing-sm;
+}
+
+.commandsGrid {
+  margin-top: $spacing-md;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: $spacing-sm;
+}
+
+.commandCard {
+  border: 1px solid var(--border-color);
+  border-radius: $radius-md;
+  padding: $spacing-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.commandLabel {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.commandCode {
+  display: block;
+  border-radius: $radius-sm;
+  border: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+  padding: 8px;
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.runnerActions {
+  margin-top: $spacing-sm;
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.outputBox {
+  margin-top: $spacing-sm;
+  border: 1px solid var(--border-color);
+  border-radius: $radius-md;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 10px;
+  min-height: 88px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

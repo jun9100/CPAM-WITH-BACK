@@ -5,14 +5,16 @@
 import { apiClient } from './client';
 import {
   normalizeGeminiKeyConfig,
-  normalizeOpenAIProvider,
   normalizeProviderKeyConfig
 } from './transformers';
+import {
+  normalizeOpenAIProvider,
+  serializeOpenAIProvider,
+} from './openaiProviderCodec';
 import type {
   GeminiKeyConfig,
   OpenAIProviderConfig,
   ProviderKeyConfig,
-  ApiKeyEntry,
   ModelAlias
 } from '@/types';
 
@@ -47,14 +49,6 @@ const serializeModelAliases = (models?: ModelAlias[]) =>
         })
         .filter(Boolean)
     : undefined;
-
-const serializeApiKeyEntry = (entry: ApiKeyEntry) => {
-  const payload: Record<string, unknown> = { 'api-key': entry.apiKey };
-  if (entry.proxyUrl) payload['proxy-url'] = entry.proxyUrl;
-  const headers = serializeHeaders(entry.headers);
-  if (headers) payload.headers = headers;
-  return payload;
-};
 
 const serializeProviderKey = (config: ProviderKeyConfig) => {
   const payload: Record<string, unknown> = { 'api-key': config.apiKey };
@@ -126,25 +120,6 @@ const serializeGeminiKey = (config: GeminiKeyConfig) => {
   if (config.excludedModels && config.excludedModels.length) {
     payload['excluded-models'] = config.excludedModels;
   }
-  return payload;
-};
-
-export const serializeOpenAIProvider = (provider: OpenAIProviderConfig) => {
-  const payload: Record<string, unknown> = {
-    name: provider.name,
-    'base-url': provider.baseUrl,
-    'api-key-entries': Array.isArray(provider.apiKeyEntries)
-      ? provider.apiKeyEntries.map((entry) => serializeApiKeyEntry(entry))
-      : []
-  };
-  if (provider.prefix?.trim()) payload.prefix = provider.prefix.trim();
-  const headers = serializeHeaders(provider.headers);
-  if (headers) payload.headers = headers;
-  const models = serializeModelAliases(provider.models);
-  if (models && models.length) payload.models = models;
-  if (provider.disabled) payload.disabled = true;
-  if (provider.priority !== undefined) payload.priority = provider.priority;
-  if (provider.testModel) payload['test-model'] = provider.testModel;
   return payload;
 };
 

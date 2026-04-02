@@ -62,6 +62,92 @@
   }
 }
 
+.openaiProviderList {
+  :global(.item-list) {
+    gap: $spacing-xs;
+  }
+
+  :global(.item-row) {
+    align-items: flex-start;
+    gap: $spacing-sm;
+    padding: 12px 14px;
+  }
+
+  :global(.item-meta) {
+    flex: 1;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  :global(.item-actions) {
+    align-self: flex-start;
+    gap: 6px;
+  }
+}
+
+.openaiSummaryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.openaiSummaryTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.openaiSummaryMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.openaiSummaryBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.openaiSummaryBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-secondary, #f9fafb);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.openaiSummaryBadgeEnabled {
+  background: var(--success-badge-bg, #d1fae5);
+  border-color: var(--success-badge-border, #6ee7b7);
+  color: var(--success-badge-text, #065f46);
+}
+
+.openaiSummaryBadgeDisabled {
+  background: var(--warning-bg, #fef3c7);
+  border-color: var(--warning-border, #fbbf24);
+  color: var(--warning-text, #92400e);
+}
+
+.openaiBaseUrlRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
 // 成功失败次数统计样式
 .cardStats {
   display: flex;

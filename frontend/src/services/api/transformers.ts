@@ -11,6 +11,7 @@ import type {
 } from '@/types';
 import type { Config } from '@/types/config';
 import { buildHeaderObject } from '@/utils/headers';
+import { normalizeOpenAIProvider } from './openaiProviderCodec';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -205,45 +206,6 @@ const normalizeGeminiKeyConfig = (item: unknown): GeminiKeyConfig | null => {
   const excludedModels = normalizeExcludedModels(record?.['excluded-models'] ?? record?.excludedModels);
   if (excludedModels.length) config.excludedModels = excludedModels;
   return config;
-};
-
-export const normalizeOpenAIProvider = (provider: unknown): OpenAIProviderConfig | null => {
-  if (!isRecord(provider)) return null;
-  const name = provider.name || provider.id;
-  const baseUrl = provider['base-url'] ?? provider.baseUrl;
-  if (!name || !baseUrl) return null;
-
-  let apiKeyEntries: ApiKeyEntry[] = [];
-  if (Array.isArray(provider['api-key-entries'])) {
-    apiKeyEntries = provider['api-key-entries']
-      .map((entry) => normalizeApiKeyEntry(entry))
-      .filter(Boolean) as ApiKeyEntry[];
-  } else if (Array.isArray(provider['api-keys'])) {
-    apiKeyEntries = provider['api-keys']
-      .map((key) => normalizeApiKeyEntry({ 'api-key': key }))
-      .filter(Boolean) as ApiKeyEntry[];
-  }
-
-  const headers = normalizeHeaders(provider.headers);
-  const models = normalizeModelAliases(provider.models);
-  const disabled = normalizeBoolean(provider.disabled);
-  const priority = provider.priority ?? provider['priority'];
-  const testModel = provider['test-model'] ?? provider.testModel;
-
-  const result: OpenAIProviderConfig = {
-    name: String(name),
-    baseUrl: String(baseUrl),
-    apiKeyEntries
-  };
-
-  const prefix = normalizePrefix(provider.prefix ?? provider['prefix']);
-  if (disabled !== undefined) result.disabled = disabled;
-  if (prefix) result.prefix = prefix;
-  if (headers) result.headers = headers;
-  if (models.length) result.models = models;
-  if (priority !== undefined) result.priority = Number(priority);
-  if (testModel) result.testModel = String(testModel);
-  return result;
 };
 
 const normalizeOauthExcluded = (payload: unknown): Record<string, string[]> | undefined => {
@@ -452,6 +414,7 @@ export {
   normalizeApiKeyEntry,
   normalizeGeminiKeyConfig,
   normalizeModelAliases,
+  normalizeOpenAIProvider,
   normalizeProviderKeyConfig,
   normalizeHeaders,
   normalizeExcludedModels,

@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { serializeOpenAIProvider } from '../src/services/api/providers';
-import { normalizeOpenAIProvider } from '../src/services/api/transformers';
+import {
+  normalizeOpenAIProvider,
+  serializeOpenAIProvider,
+} from '../src/services/api/openaiProviderCodec.ts';
 
 test('normalizes disabled openai compatibility providers from management payloads', () => {
   const provider = normalizeOpenAIProvider({

@@ -18,6 +18,7 @@ import styles from '@/pages/AiProvidersPage.module.scss';
 import { ProviderList } from '../ProviderList';
 import { ProviderStatusBar } from '../ProviderStatusBar';
 import { getOpenAIProviderStats, getStatsBySource } from '../utils';
+import { buildOpenAIProviderDisplayList } from './openaiProviderDisplayList';
 
 interface OpenAISectionProps {
   configs: OpenAIProviderConfig[];
@@ -69,6 +70,8 @@ export function OpenAISection({
     return cache;
   }, [configs, usageDetails]);
 
+  const displayConfigs = useMemo(() => buildOpenAIProviderDisplayList(configs), [configs]);
+
   return (
     <>
       <Card
@@ -88,132 +91,149 @@ export function OpenAISection({
           </Button>
         }
       >
-        <ProviderList<OpenAIProviderConfig>
-          items={configs}
-          loading={loading}
-          keyField={(_, index) => `openai-provider-${index}`}
-          emptyTitle={t('ai_providers.openai_empty_title')}
-          emptyDescription={t('ai_providers.openai_empty_desc')}
-          onEdit={onEdit}
-          onDelete={onDelete}
-          actionsDisabled={actionsDisabled}
-          getRowDisabled={(item) => item.disabled === true}
-          renderExtraActions={(item, index) => (
-            <ToggleSwitch
-              label={t('ai_providers.config_toggle_label')}
-              checked={!item.disabled}
-              disabled={toggleDisabled}
-              onChange={(value) => void onToggle(index, value)}
-            />
-          )}
-          renderContent={(item) => {
-            const stats = getOpenAIProviderStats(item.apiKeyEntries, keyStats, item.prefix);
-            const headerEntries = Object.entries(item.headers || {});
-            const apiKeyEntries = item.apiKeyEntries || [];
-            const statusData = statusBarCache.get(item.name) || calculateStatusBarData([]);
-            const configDisabled = item.disabled === true;
+        <div className={styles.openaiProviderList}>
+          <ProviderList<(typeof displayConfigs)[number]>
+            items={displayConfigs}
+            loading={loading}
+            keyField={(entry) => `openai-provider-${entry.originalIndex}-${entry.item.name}`}
+            emptyTitle={t('ai_providers.openai_empty_title')}
+            emptyDescription={t('ai_providers.openai_empty_desc')}
+            onEdit={(index) => onEdit(displayConfigs[index]!.originalIndex)}
+            onDelete={(index) => onDelete(displayConfigs[index]!.originalIndex)}
+            actionsDisabled={actionsDisabled}
+            getRowDisabled={(entry) => entry.item.disabled === true}
+            renderExtraActions={(entry) => (
+              <ToggleSwitch
+                label={t('ai_providers.config_toggle_label')}
+                checked={!entry.item.disabled}
+                disabled={toggleDisabled}
+                onChange={(value) => void onToggle(entry.originalIndex, value)}
+              />
+            )}
+            renderContent={(entry) => {
+              const item = entry.item;
+              const stats = getOpenAIProviderStats(item.apiKeyEntries, keyStats, item.prefix);
+              const headerEntries = Object.entries(item.headers || {});
+              const apiKeyEntries = item.apiKeyEntries || [];
+              const statusData = statusBarCache.get(item.name) || calculateStatusBarData([]);
+              const configDisabled = item.disabled === true;
+              const modelCount = item.models?.length || 0;
 
-            return (
-              <Fragment>
-                <div className="item-title">{item.name}</div>
-                {item.priority !== undefined && (
-                  <div className={styles.fieldRow}>
-                    <span className={styles.fieldLabel}>{t('common.priority')}:</span>
-                    <span className={styles.fieldValue}>{item.priority}</span>
-                  </div>
-                )}
-                {item.prefix && (
-                  <div className={styles.fieldRow}>
-                    <span className={styles.fieldLabel}>{t('common.prefix')}:</span>
-                    <span className={styles.fieldValue}>{item.prefix}</span>
-                  </div>
-                )}
-                <div className={styles.fieldRow}>
-                  <span className={styles.fieldLabel}>{t('common.base_url')}:</span>
-                  <span className={styles.fieldValue}>{item.baseUrl}</span>
-                </div>
-                {headerEntries.length > 0 && (
-                  <div className={styles.headerBadgeList}>
-                    {headerEntries.map(([key, value]) => (
-                      <span key={key} className={styles.headerBadge}>
-                        <strong>{key}:</strong> {value}
-                      </span>
-                    ))}
-                  </div>
-                )}
-                {configDisabled && (
-                  <div className="status-badge warning" style={{ marginTop: 8, marginBottom: 0 }}>
-                    {t('ai_providers.config_disabled_badge')}
-                  </div>
-                )}
-                {apiKeyEntries.length > 0 && (
-                  <div className={styles.apiKeyEntriesSection}>
-                    <div className={styles.apiKeyEntriesLabel}>
-                      {t('ai_providers.openai_keys_count')}: {apiKeyEntries.length}
-                    </div>
-                    <div className={styles.apiKeyEntryList}>
-                      {apiKeyEntries.map((entry, entryIndex) => {
-                        const entryStats = getStatsBySource(entry.apiKey, keyStats);
-                        return (
-                          <div key={entryIndex} className={styles.apiKeyEntryCard}>
-                            <span className={styles.apiKeyEntryIndex}>{entryIndex + 1}</span>
-                            <span className={styles.apiKeyEntryKey}>{maskApiKey(entry.apiKey)}</span>
-                            {entry.proxyUrl && (
-                              <span className={styles.apiKeyEntryProxy}>{entry.proxyUrl}</span>
-                            )}
-                            <div className={styles.apiKeyEntryStats}>
-                              <span
-                                className={`${styles.apiKeyEntryStat} ${styles.apiKeyEntryStatSuccess}`}
-                              >
-                                <IconCheck size={12} /> {entryStats.success}
-                              </span>
-                              <span
-                                className={`${styles.apiKeyEntryStat} ${styles.apiKeyEntryStatFailure}`}
-                              >
-                                <IconX size={12} /> {entryStats.failure}
-                              </span>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-                <div className={styles.fieldRow} style={{ marginTop: '8px' }}>
-                  <span className={styles.fieldLabel}>{t('ai_providers.openai_models_count')}:</span>
-                  <span className={styles.fieldValue}>{item.models?.length || 0}</span>
-                </div>
-                {item.models?.length ? (
-                  <div className={styles.modelTagList}>
-                    {item.models.map((model) => (
-                      <span key={model.name} className={styles.modelTag}>
-                        <span className={styles.modelName}>{model.name}</span>
-                        {model.alias && model.alias !== model.name && (
-                          <span className={styles.modelAlias}>{model.alias}</span>
+              return (
+                <Fragment>
+                  <div className={styles.openaiSummaryHeader}>
+                    <div className={styles.openaiSummaryTitleGroup}>
+                      <div className="item-title">{item.name}</div>
+                      <div className={styles.openaiSummaryMeta}>
+                        <span
+                          className={`${styles.openaiSummaryBadge} ${
+                            configDisabled
+                              ? styles.openaiSummaryBadgeDisabled
+                              : styles.openaiSummaryBadgeEnabled
+                          }`}
+                        >
+                          {configDisabled
+                            ? t('ai_providers.config_disabled_badge')
+                            : t('common.enabled', { defaultValue: 'Enabled' })}
+                        </span>
+                        {item.priority !== undefined && (
+                          <span className={styles.openaiSummaryBadge}>
+                            {t('common.priority')}: {item.priority}
+                          </span>
                         )}
+                      </div>
+                    </div>
+                  </div>
+                  <div className={styles.openaiBaseUrlRow}>
+                    <span className={styles.fieldLabel}>{t('common.base_url')}:</span>
+                    <span className={styles.fieldValue}>{item.baseUrl}</span>
+                  </div>
+                  <div className={styles.openaiSummaryBadges}>
+                    <span className={styles.openaiSummaryBadge}>
+                      {t('ai_providers.openai_keys_count')}: {apiKeyEntries.length}
+                    </span>
+                    <span className={styles.openaiSummaryBadge}>
+                      {t('ai_providers.openai_models_count')}: {modelCount}
+                    </span>
+                    {item.prefix && (
+                      <span className={styles.openaiSummaryBadge}>
+                        {t('common.prefix')}: {item.prefix}
                       </span>
-                    ))}
+                    )}
                   </div>
-                ) : null}
-                {item.testModel && (
-                  <div className={styles.fieldRow}>
-                    <span className={styles.fieldLabel}>Test Model:</span>
-                    <span className={styles.fieldValue}>{item.testModel}</span>
+                  {headerEntries.length > 0 && (
+                    <div className={styles.headerBadgeList}>
+                      {headerEntries.map(([key, value]) => (
+                        <span key={key} className={styles.headerBadge}>
+                          <strong>{key}:</strong> {value}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {apiKeyEntries.length > 0 && (
+                    <div className={styles.apiKeyEntriesSection}>
+                      <div className={styles.apiKeyEntryList}>
+                        {apiKeyEntries.map((apiKeyEntry, entryIndex) => {
+                          const entryStats = getStatsBySource(apiKeyEntry.apiKey, keyStats);
+                          return (
+                            <div key={entryIndex} className={styles.apiKeyEntryCard}>
+                              <span className={styles.apiKeyEntryIndex}>{entryIndex + 1}</span>
+                              <span className={styles.apiKeyEntryKey}>
+                                {maskApiKey(apiKeyEntry.apiKey)}
+                              </span>
+                              {apiKeyEntry.proxyUrl && (
+                                <span className={styles.apiKeyEntryProxy}>{apiKeyEntry.proxyUrl}</span>
+                              )}
+                              <div className={styles.apiKeyEntryStats}>
+                                <span
+                                  className={`${styles.apiKeyEntryStat} ${styles.apiKeyEntryStatSuccess}`}
+                                >
+                                  <IconCheck size={12} /> {entryStats.success}
+                                </span>
+                                <span
+                                  className={`${styles.apiKeyEntryStat} ${styles.apiKeyEntryStatFailure}`}
+                                >
+                                  <IconX size={12} /> {entryStats.failure}
+                                </span>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                  {item.models?.length ? (
+                    <div className={styles.modelTagList}>
+                      {item.models.map((model) => (
+                        <span key={model.name} className={styles.modelTag}>
+                          <span className={styles.modelName}>{model.name}</span>
+                          {model.alias && model.alias !== model.name && (
+                            <span className={styles.modelAlias}>{model.alias}</span>
+                          )}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
+                  {item.testModel && (
+                    <div className={styles.fieldRow}>
+                      <span className={styles.fieldLabel}>Test Model:</span>
+                      <span className={styles.fieldValue}>{item.testModel}</span>
+                    </div>
+                  )}
+                  <div className={styles.cardStats}>
+                    <span className={`${styles.statPill} ${styles.statSuccess}`}>
+                      {t('stats.success')}: {stats.success}
+                    </span>
+                    <span className={`${styles.statPill} ${styles.statFailure}`}>
+                      {t('stats.failure')}: {stats.failure}
+                    </span>
                   </div>
-                )}
-                <div className={styles.cardStats}>
-                  <span className={`${styles.statPill} ${styles.statSuccess}`}>
-                    {t('stats.success')}: {stats.success}
-                  </span>
-                  <span className={`${styles.statPill} ${styles.statFailure}`}>
-                    {t('stats.failure')}: {stats.failure}
-                  </span>
-                </div>
-                <ProviderStatusBar statusData={statusData} />
-              </Fragment>
-            );
-          }}
-        />
+                  <ProviderStatusBar statusData={statusData} />
+                </Fragment>
+              );
+            }}
+          />
+        </div>
       </Card>
     </>
   );
